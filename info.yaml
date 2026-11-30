@@ -3,7 +3,7 @@ project:
   title:        "Speed Trap"      # 
   author:       "Oliver McMillen"      # 
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "Numbers spin on the screen and th eplayer will try to stop time at 7 seconds and when they win it shows P for pass and if they dont get it it will say F for failand if they press the button again the game restarts."      # 
+  description:  "Numbers spin on the screen and th eplayer will try to stop time when the digit reaches 7 and when they win it shows P for pass and if they dont get it it will say F for failand if they press the button again the game restarts."      # 
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     10000000      # Clock frequency in Hz (or 0 if not applicable)
 
