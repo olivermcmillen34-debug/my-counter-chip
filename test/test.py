@@ -24,11 +24,14 @@ async def test_project(dut):
     dut.rst_n.value = 1
 
     dut._log.info("Test project behavior")
-
-    # Set the input values you want to test
-    
+    assert dut.uo_out.value == 0b00111111
+    dut.ui_in.value = 1
     await ClockCycles(dut.clk, 1)
-    for i in range (10):
-            assert dut.uo_out.value == i
-            await ClockCycles(dut.clk, 1)
-    assert dut.uo_out.value ==0
+    dut.ui_in.value = 0
+    await ClockCycles(dut.clk, 1)
+    assert dut.uo_out.value == 0b01110001
+    dut.ui_in.value = 1
+    await ClockCycles(dut.clk, 1)
+    dut.ui_in.value = 0
+    await ClockCycles(dut.clk, 1)
+    assert dut.uo_out.value == 0b00111111
