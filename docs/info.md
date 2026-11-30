@@ -1,19 +1,8 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
 ## How it works
-
-This project is a 4-bit decade counter that stores the current count in a 4-bit register `q`. When the active-low reset pin `rst_n` is low or `q` reaches 9, the counter resets to 0; otherwise, it increments by 1 on every rising edge of `clk` and outputs the binary value on `uo_out[3:0]`.
+I built a 9-level reaction game where you try to stop a spinning digit on 7, speeding up from 4 to 24 digits a second as you win. It uses edge detection for button presses, a clock counter to handle the speedups, and a three-state machine (SPIN, PASS, FAIL) to track your level and drive the 7-segment display.
 
 ## How to test
-
-Pulse `rst_n` low to reset the counter output `uo_out[3:0]` to 0, then bring `rst_n` high and apply clock pulses on `clk`. Verify that `uo_out[3:0]` increments from 0 up to 9 on each rising clock edge and wraps back to 0 on the next tick.
+On reset, the display starts at 0 and spins slowly at level 1. Hitting the button on 7 shows a "P," and pressing it again starts the next round faster. Hitting any other number shows an "F" and drops you back to level 1 on the next press.
 
 ## External hardware
-
-No external hardware is required; the 4-bit count can be read directly from output pins `uo` through `uo`.
+The button connects to ui_in[0] and mapped uo_out[0] through uo_out[6] directly to segments a through g. I left uo_out[7] unused, so the decimal point stays off.
